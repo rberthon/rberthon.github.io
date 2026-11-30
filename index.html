@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raphaël Berthon – Inria Rennes</title>
+  <meta name="author" content="Raphaël Berthon">
+  <meta name="description" content="Raphaël Berthon, postdoctoral researcher in formal verification and strategic reasoning at Inria Rennes.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    /* Set the theme before the page is drawn. */
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+
+    :root {
+      --bg:      #c8ced0;  
+      --text:    #171b1c;
+      --link:    #08085a;
+      --hover:   #710f12;
+      --title:   #b6181d; 
+      --heading: #0e0ea2; 
+      --menu-hover: #a5c2c9;
+      --footer-bg:     #0b0602;
+      --footer-text:   #ffa800;
+      --footer-link:   #ff6000;
+      --footer-hover:  #e9b96e;
+      --footer-border: #ec131a;
+      --footer-bottom: #2b1808;
+      color-scheme: light;
+      --heading-font: "Century Gothic", "Trebuchet MS", "Arial Narrow", Arial, sans-serif;
+    }
+
+    /* Dark theme: chosen with the button, or by the system when no choice is saved */
+    :root[data-theme="dark"] {
+      --bg:      #0b0602;
+      --text:    #e9b96e;
+      --link:    #ff6000;
+      --hover:   #710f12;
+      --title:   #b6181d;
+      --heading: #ffa700;
+      --menu-hover: #2b1808;
+      --footer-bg:     #c8ced0;
+      --footer-text:   #171b1c;
+      --footer-link:   #08085a;
+      --footer-hover:  #710f12;
+      --footer-border: #b6181d;
+      --footer-bottom: #a5c2c9;
+      color-scheme: dark;
+    }
+    /* Same values when JavaScript is off and the system asks for dark */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --bg:      #0b0602;
+        --text:    #e9b96e;
+        --link:    #ff6000;
+        --hover:   #710f12;
+        --title:   #b6181d;
+        --heading: #ffa700;
+        --menu-hover: #2b1808;
+        --footer-bg:     #c8ced0;
+        --footer-text:   #171b1c;
+        --footer-link:   #08085a;
+        --footer-hover:  #710f12;
+        --footer-border: #b6181d;
+        --footer-bottom: #a5c2c9;
+        color-scheme: dark;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0 1rem;
+      font: 0.95rem/1.5 "Trebuchet MS", Arial, Verdana, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    a { color: var(--link); font-weight: bold; text-decoration: none; }
+    a:hover, a:focus { color: var(--hover); text-decoration: underline; }
+
+    .page { max-width: 900px; margin: 0 auto; }
+
+    /* Header */
+    .site-header {
+      max-width: 650px;
+      margin: 10px auto 40px;
+    }
+    .site-header h1 {
+      margin: 0 0 10px;
+      padding-top: 30px;
+      font: normal 30px var(--heading-font);
+      text-transform: uppercase;
+      color: var(--title);
+    }
+    .site-header .role {
+      clear: both;
+      margin: 0;
+      font: normal 18px var(--heading-font);
+      text-transform: uppercase;
+      text-align: right;
+      border-bottom: 1px solid var(--title);
+    }
+
+    /* Two columns: content on the left, menu on the right */
+    .columns { display: flex; gap: 35px; align-items: flex-start; }
+    main { flex: 1; min-width: 0; padding: 0 5px 35px 15px; text-align: justify; }
+    .sidebar { order: 2; flex: 0 0 160px; }
+
+    /* Menu */
+    .menu { position: sticky; top: 1rem; }
+    .menu h2,
+    main h2 {
+      margin: 0.8em 0 0.5em;
+      font: normal 24px var(--heading-font);
+      text-transform: uppercase;
+      color: var(--heading);
+      border-bottom: 1px solid var(--heading);
+    }
+    .menu h2 { text-align: right; }
+    .menu ul { list-style: none; margin: 0; padding: 0; }
+    .menu a { display: block; padding: 5px; }
+    .menu a:hover, .menu a:focus { background: var(--menu-hover); color: var(--text); text-decoration: none; }
+
+    /* Dark mode button */
+    .theme-toggle {
+      display: block;
+      width: 100%;
+      margin-top: 0.8em;
+      padding: 5px;
+      font: bold 0.95rem "Trebuchet MS", Arial, Verdana, sans-serif;
+      color: var(--link);
+      background: none;
+      border: 1px solid var(--heading);
+      cursor: pointer;
+    }
+    .theme-toggle:hover, .theme-toggle:focus-visible { background: var(--menu-hover); color: var(--text); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--hover); outline-offset: 2px; }
+
+    /* Content */
+    main h2 { font-size: 30px; }
+    main li { text-align: left; }
+
+    .publications { padding-left: 1.5rem; }
+    .publications li { margin-bottom: 0.8rem; }
+    .publications .title { font-weight: bold; }
+    .publications .venue { font-style: italic; }
+
+    .contact dt { font-weight: bold; float: left; width: 4.5rem; }
+    .contact dd { margin: 0 0 0.5rem 4.5rem; }
+
+    /* Footer */
+    .site-footer {
+      margin: 0 -1rem;
+      padding: 5px 1rem;
+      background: var(--footer-bg);
+      border-top: 1px solid var(--footer-border);
+      border-bottom: 5px solid var(--footer-bottom);
+      color: var(--footer-text);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    .site-footer a { color: var(--footer-link); }
+    .site-footer a:hover { color: var(--footer-hover); }
+
+    /* Phones */
+    @media (max-width: 40rem) {
+      .site-header { margin-bottom: 20px; }
+      .site-header h1 { font-size: 24px; padding-top: 15px; }
+      .columns { flex-direction: column; gap: 0; }
+      .sidebar { order: 0; flex: none; width: 100%; }
+      .menu { position: static; }
+      .menu h2 { display: none; }
+      .menu { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+      .menu ul { display: flex; flex-wrap: wrap; gap: 4px; }
+      .menu a { padding: 4px 8px; }
+      .theme-toggle { width: auto; margin-top: 0; padding: 3px 8px; }
+      main { padding: 0 0 20px; text-align: left; }
+      main h2 { font-size: 24px; }
+    }
+
+    .career li { margin-bottom: 0.4rem; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <h1>Raphaël Berthon</h1>
+    <p class="role">Postdoctoral researcher</p>
+  </header>
+
+  <div class="columns">
+
+    <nav class="sidebar" aria-label="Page sections">
+      <div class="menu">
+        <h2>Menu</h2>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#career">Career</a></li>
+          <li><a href="#supervision">Supervision</a></li>
+          <li><a href="#duties">Scientific duties</a></li>
+        </ul>
+        <button type="button" class="theme-toggle" hidden>☾ Dark mode</button>
+      </div>
+    </nav>
+
+    <main>
+
+      <section id="about">
+        <h2>About</h2>
+        <p>I am a postdoctoral researcher at <a href="https://www.inria.fr/en/inria-centre-rennes-university">Inria Rennes</a>.</p>
+        <p>My research interests are mainly related to Formal Verification and
+          Strategic Reasoning. They include but are not limited to combinations of:</p>
+        <ul>
+          <li>Game Theory</li>
+          <li>Markov Decision Processes</li>
+          <li>Multi-Objective Problems</li>
+          <li>Temporal Logic</li>
+          <li>Imperfect Information</li>
+        </ul>
+        <p>My <a href="https://home.lmf.cnrs.fr/downloads/Rberthon/CV_Berthon.pdf">CV</a> (PDF).</p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <dl class="contact">
+          <dt>Email</dt>
+          <dd>raphael.berthon[at]inria.fr</dd>
+          <dt>Address</dt>
+          <dd>Inria Rennes Bretagne-Atlantique<br>
+              Campus Universitaire de Beaulieu<br>
+              35042 Rennes cedex - France </dd>
+          <dt>Phone</dt>
+          <dd>+33 (0)2 99 84 22 23</dd>
+        </dl>
+      </section>
+
+      <section id="publications">
+        <h2>Publications</h2>
+        <p>Full list on <a href="https://dblp.org/pid/183/1643.html">DBLP</a>.</p>
+        <ol class="publications" reversed>
+          <li>
+            <span class="title">Positional Determinacy with Colored Vertices: A 1-To-2-Player Lift</span>
+            [<a href="https://arxiv.org/pdf/2607.07415">pdf</a>]<br>
+            Raphaël Berthon, Stéphane Le Roux.
+            <span class="venue">CONCUR 2026.</span>
+          </li>
+          <li>
+            <span class="title">Verification of Robust Multi-Agent Systems</span>
+            [<a href="https://www.arxiv.org/pdf/2602.13405">pdf</a>]<br>
+            Raphaël Berthon, Joost-Pieter Katoen, Munyque Mittelmann, Aniello Murano.
+            <span class="venue">AAMAS 2026.</span>
+          </li>
+          <li>
+            <span class="title">A Direct Reduction from Stochastic Parity Games to Simple Stochastic Games</span>
+            [<a href="https://arxiv.org/pdf/2506.06223">pdf</a>]<br>
+            Raphaël Berthon, Joost-Pieter Katoen, Zihan Zhou.
+            <span class="venue">CONCUR 2025.</span>
+          </li>
+          <li>
+            <span class="title">Natural Strategic Ability in Stochastic Multi-Agent Systems</span>
+            [<a href="https://arxiv.org/pdf/2401.12170">pdf</a>]<br>
+            Raphaël Berthon, Joost-Pieter Katoen, Munyque Mittelmann, Aniello Murano.
+            <span class="venue">AAAI 2024.</span>
+          </li>
+          <li>
+            <span class="title">Markov Decision Processes with Sure Parity and Multiple Reachability Objectives</span>
+            [<a href="https://arxiv.org/pdf/2408.01212">pdf</a>]<br>
+            Raphaël Berthon, Joost-Pieter Katoen, Tobias Winkler.
+            <span class="venue">RP 2024.</span>
+          </li>
+          <li>
+            <span class="title">Interplays of Sure, Almost-Sure, and Threshold Parity Objectives on Markov Decision Processes</span><br>
+            Raphaël Berthon.
+            <span class="venue">PhD thesis, Université libre de Bruxelles and University of Antwerp, 2022.</span>
+          </li>
+          <li>
+            <span class="title">Active Learning of Sequential Transducers with Side Information about the Domain</span>
+            [<a href="https://arxiv.org/pdf/2104.11758">pdf</a>]<br>
+            Raphaël Berthon, Adrien Boiret, Guillermo A. Pérez, Jean-François Raskin.
+            <span class="venue">DLT 2021.</span>
+          </li>
+          <li>
+            <span class="title">Strategy Logic with Imperfect Information</span>
+            [<a href="https://arxiv.org/pdf/2003.04730">pdf</a>]<br>
+            Raphaël Berthon, Bastien Maubert, Aniello Murano, Sasha Rubin, Moshe Y. Vardi.
+            <span class="venue">ACM TOCL 2021.</span>
+          </li>
+          <li>
+            <span class="title">Alternating Tree Automata with Qualitative Semantics</span>
+            [<a href="https://arxiv.org/pdf/2002.03664">pdf</a>]<br>
+            Raphaël Berthon, Nathanaël Fijalkow, Emmanuel Filiot, Shibashis Guha, Bastien Maubert,
+            Aniello Murano, Laureline Pinault, Sophie Pinchinat, Sasha Rubin, Olivier Serre.
+            <span class="venue">ACM TOCL 2021.</span>
+          </li>
+          <li>
+            <span class="title">Mixing Probabilistic and non-Probabilistic Objectives in Markov Decision Processes</span>
+            [<a href="https://arxiv.org/pdf/2004.13789">pdf</a>]<br>
+            Raphaël Berthon, Shibashis Guha, Jean-François Raskin.
+            <span class="venue">LICS 2020.</span>
+          </li>
+          <li>
+            <span class="title">Strategy Logic with Imperfect Information</span>
+            [<a href="https://arxiv.org/pdf/1805.12592">pdf</a>]<br>
+            Raphaël Berthon, Bastien Maubert, Aniello Murano, Sasha Rubin, Moshe Y. Vardi.
+            <span class="venue">LICS 2017.</span>
+          </li>
+          <li>
+            <span class="title">Decidability Results for ATL* with Imperfect Information and Perfect Recall</span>
+            [<a href="https://arxiv.org/pdf/1805.12582">pdf</a>]<br>
+            Raphaël Berthon, Bastien Maubert, Aniello Murano.
+            <span class="venue">AAMAS 2017.</span>
+          </li>
+          <li>
+            <span class="title">Threshold Constraints with Guarantees for Parity Objectives in Markov Decision Processes</span>
+            [<a href="https://arxiv.org/pdf/1702.05472">pdf</a>]<br>
+            Raphaël Berthon, Mickael Randour, Jean-François Raskin.
+            <span class="venue">ICALP 2017.</span>
+          </li>
+          <li>
+            <span class="title">Satisfiability Modulo Free Data Structures Combined with Bridging Functions</span>
+            [<a href="https://inria.hal.science/hal-01389228v1/document">pdf</a>]<br>
+            Raphaël Berthon, Christophe Ringeissen.
+            <span class="venue">SMT 2016.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section id="career">
+        <h2>Career</h2>
+        <ul class="career">
+          <li><b>Since October 2026</b> – Postdoctoral researcher, <a href="https://www.inria.fr/en/inria-centre-rennes-university">Inria Rennes</a>, France.</li>
+          <li><b>2025–2026</b> – Postdoctoral researcher, <a href="https://lmf.cnrs.fr/">Laboratoire Méthodes Formelles</a> (LMF), Université Paris-Saclay, France.</li>
+          <li><b>2022–2025</b> – Postdoctoral researcher in Joost-Pieter Katoen's group, RWTH Aachen University, Germany,
+            funded by the DFG project POMPOM (<i>Probabilistic Model Checking Under Partial Observability With Multiple Objectives</i>), which I co-wrote.</li>
+          <li><b>2018–2022</b> – PhD, Université libre de Bruxelles and University of Antwerp, Belgium,
+            supervised by Jean-François Raskin and Guillermo A. Pérez.
+            Thesis: <i>Interplays of Sure, Almost-Sure, and Threshold Parity Objectives on Markov Decision Processes</i>.</li>
+        </ul>
+      </section>
+
+      <section id="supervision">
+        <h2>Supervision</h2>
+        <p>At RWTH Aachen University, I supervised the following theses:</p>
+        <ul>
+          <li><b>Tobias Arens</b> (Master, 2026): <i>Using Markov Strategies to Replace General
+            Infinite-Memory Strategies in Multi-Objective Games</i>.</li>
+          <li><b>Merlin Weise</b> (Bachelor, 2025), co-supervised with Alexander Bork:
+            <a href="https://home.lmf.cnrs.fr/downloads/Rberthon/Thesis_Weise.pdf"><i>An Implementation of a Direct Reduction
+            from Parity to Reachability on Stochastic Games</i></a>.
+            The resulting tool, STARGATE, is <a href="https://github.com/merlinweise/stargate">on GitHub</a>.</li>
+          <li><b>Zihan Zhou</b> (Master, 2024):
+            <a href="https://home.lmf.cnrs.fr/downloads/Rberthon/Thesis_Zhou.pdf"><i>A Reduction from Stochastic Parity Games
+            to Stochastic Reachability Games</i></a>. This work led to our CONCUR 2025 paper.</li>
+        </ul>
+      </section>
+
+      <section id="duties">
+        <h2>Scientific duties</h2>
+        <p>I am a co-organizer of the workshop
+          <a href="https://strategic-reasoning.github.io/lamassr26/">LAMAS&amp;SR 2026</a>
+          (Logical Aspects of Multi-Agent Systems and Strategic Reasoning), co-located with FLoC 2026.</p>
+        <p>I have served as a reviewer or PC member for:</p>
+        <ul>
+          <li>AAMAS 2027: reviewer</li>
+          <li><a href="https://aaai.org/conference/aaai/aaai-26/">AAAI 2026</a>: PC member</li>
+          <li><a href="https://ecai2025.org/program-committee/">ECAI 2025</a>: PC member</li>
+          <li><a href="https://eumas23.github.io/home/#committee">EUMAS 2023</a>: PC member</li>
+        </ul>
+        <p>I am always eager to review papers within my fields of expertise when I have time,
+          so don't hesitate to ask.</p>
+      </section>
+
+    </main>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  Last updated November 2026.
+  Original design by <a href="http://www.jameskoster.co.uk/">James Koster</a>.
+</footer>
+<script>
+  /* Dark mode button: the choice is saved and overrides the system preference. */
+  (function () {
+    var root = document.documentElement;
+    var button = document.querySelector(".theme-toggle");
+    var system = matchMedia("(prefers-color-scheme: dark)");
+
+    function apply(theme) {
+      root.setAttribute("data-theme", theme);
+      /* The button names the theme it switches to */
+      button.textContent = theme === "dark" ? "☀ Light mode" : "☾ Dark mode";
+    }
+    function saved() {
+      try { return localStorage.getItem("theme"); } catch (e) { return null; }
+    }
+
+    apply(root.getAttribute("data-theme"));
+    button.hidden = false;
+
+    button.addEventListener("click", function () {
+      var theme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      apply(theme);
+      try { localStorage.setItem("theme", theme); } catch (e) {}
+    });
+
+    /* Follow system changes while the reader has not made a choice */
+    system.addEventListener("change", function (e) {
+      if (!saved()) apply(e.matches ? "dark" : "light");
+    });
+  })();
+</script>
+</body>
+</html>
